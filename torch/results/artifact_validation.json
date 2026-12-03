@@ -1,0 +1,53 @@
+{
+  "original_checkpoints": [
+    {
+      "model": "baseline",
+      "model_class": "Cifar10CNN",
+      "seed": 42,
+      "quick_run": false,
+      "validation_loss_matches_csv": true
+    },
+    {
+      "model": "tuned_cnn",
+      "model_class": "Cifar10CNN",
+      "seed": 42,
+      "quick_run": false,
+      "validation_loss_matches_csv": true
+    },
+    {
+      "model": "augmented_cnn",
+      "model_class": "Cifar10CNN",
+      "seed": 42,
+      "quick_run": false,
+      "validation_loss_matches_csv": true
+    },
+    {
+      "model": "resnet_head",
+      "model_class": "Cifar10Transfer",
+      "seed": 42,
+      "quick_run": false,
+      "validation_loss_matches_csv": true
+    }
+  ],
+  "original_resnet_api": {
+    "status_code": 200,
+    "probability_sum": 1.0000000493600965,
+    "checkpoint_sha256": "b3a1dd0b04fb2bcd9e08736113436ed72e11f9a3a330703e9c125a457a201776"
+  },
+  "smoke_run": {
+    "device": "cpu",
+    "quick": true,
+    "transfer_included": false,
+    "split": [
+      2000,
+      500,
+      500
+    ],
+    "models": [
+      "baseline",
+      "tuned_cnn",
+      "augmented_cnn"
+    ],
+    "status": "passed"
+  }
+}

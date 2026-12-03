@@ -1,0 +1,52 @@
+{
+  "telco_churn": {
+    "accuracy": 0.8055358410220014,
+    "precision": 0.6572327044025157,
+    "recall": 0.5588235294117647,
+    "f1": 0.6040462427745664,
+    "roc_auc": 0.8418610659019866,
+    "log_loss": 0.42052156774850014,
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "threshold": 0.5
+  },
+  "titanic": {
+    "train_rows": 712,
+    "holdout_rows": 179,
+    "logistic_regression": {
+      "accuracy": 0.8324,
+      "precision": 0.8,
+      "recall": 0.7536,
+      "f1": 0.7761,
+      "roc_auc": 0.8656
+    },
+    "tuned_random_forest": {
+      "accuracy": 0.8156,
+      "precision": 0.8,
+      "recall": 0.6957,
+      "f1": 0.7442,
+      "roc_auc": 0.8487
+    },
+    "note": "Exploratory holdout used for multiple diagnostics; not a new blind final test."
+  },
+  "diabetes_regression": {
+    "train_rows": 353,
+    "holdout_rows": 89,
+    "selected_model": "Ridge",
+    "mae": 42.81199941834889,
+    "rmse": 53.777454065343896,
+    "r2": 0.45414652070698225
+  },
+  "environment": {
+    "python": "3.13.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "fastapi": "0.165.0",
+    "httpx": "0.28.1"
+  }
+}

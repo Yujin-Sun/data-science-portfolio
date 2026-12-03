@@ -1,0 +1,13 @@
+{
+  "year": 2019,
+  "observations": 148920,
+  "stations": 408,
+  "regions": 25,
+  "gangnam_stations": 35,
+  "gangseo_stations": 28,
+  "gangnam_mean": 1723.5624266144816,
+  "gangseo_mean": 1496.5382583170253,
+  "welch_t": 6.425551242492414,
+  "welch_p": 4.75137482036999e-08,
+  "note": "Exploratory comparison of station means; not a causal regional effect."
+}

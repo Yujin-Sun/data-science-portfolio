@@ -1,0 +1,22 @@
+[
+  [
+    "analysis/20261119.ipynb",
+    "analysis/notebooks/01_telco_churn.ipynb"
+  ],
+  [
+    "analysis/20261123-타이타닉_모델학습.ipynb",
+    "analysis/notebooks/02_titanic_classification.ipynb"
+  ],
+  [
+    "analysis/20261125_회귀_모델학습.ipynb",
+    "analysis/notebooks/03_diabetes_regression.ipynb"
+  ],
+  [
+    "analysis/20261124-결정트리_불순도_계산.ipynb",
+    "analysis/notebooks/04_decision_tree_impurity.ipynb"
+  ],
+  [
+    "torch/20261202.ipynb",
+    "torch/notebooks/01_cifar10_model_comparison.ipynb"
+  ]
+]

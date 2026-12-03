@@ -1,0 +1,45 @@
+# Credentials and local configuration
+.env
+.env.*
+*.env
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.aws/
+.ssh/
+
+# Environments, caches, and editor state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.obsidian/
+.vscode/
+.idea/
+.pytest_cache/
+.ruff_cache/
+
+# Datasets, trained weights, and generated local output
+data/**
+!data/README.md
+**/outputs/
+**/model/
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.7z
+*.zip
+*.tar
+*.tar.gz
+*.webm
+*.mp4
+*.pdf
+*.srt
+*.log
+nohup.out
