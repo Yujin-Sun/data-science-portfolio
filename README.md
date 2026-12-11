@@ -1,12 +1,14 @@
 # Data Science Portfolio · Yujin Sun
 
-데이터 품질 점검부터 전처리, 모델 비교, 결과 해석, 이미지 분류 API까지 정리한 **학습 포트폴리오**입니다. `analysis`와 `torch` 폴더의 교육 실습을 바탕으로 구성했습니다.
+데이터 품질 점검부터 전처리, 모델 비교, 이미지 분류 API, 한국어 텍스트 분류와 PDF RAG까지 정리한 **학습 포트폴리오**입니다. `analysis`와 `torch` 폴더의 교육 실습과 이를 공개용으로 정리한 코드를 구분해 기록했습니다.
 
 검토할 때는 아래 순서로 읽으면 분석 설계와 구현을 빠르게 확인할 수 있습니다.
 
 1. [유가 데이터 분석](analysis/oil_price_analysis.py): 날짜 정합성, 관측 단위, 지역 비교, 과거 국제 유가와의 시차 상관분석
 2. [분류·회귀 노트북](analysis/README.md): 결측치 처리, 데이터 누수 방지, 교차검증, 다중 평가 지표
 3. [CIFAR-10 실험과 API](torch/README.md): CNN, 데이터 증강, ResNet18 전이학습, 저장 모델 추론
+4. [한국어 NLP 실습](torch/README.md#한국어-nlp-실습): RoBERTa 전체 미세조정, Trainer, 모델 저장 일관성, KoELECTRA 추론
+5. [PDF RAG](analysis/notebooks/05_pdf_rag.ipynb): 빈 페이지·제어문자 정제, 로컬 임베딩, PGVector, 출처를 포함한 응답
 
 ## 프로젝트
 
@@ -16,6 +18,9 @@
 | 고객 이탈·Titanic 분류 | 학습 자료에만 전처리 적합, 기준선, 층화 분할, 교차검증, 튜닝, 순열 중요도 | [고객 이탈](analysis/notebooks/01_telco_churn.ipynb), [Titanic](analysis/notebooks/02_titanic_classification.ipynb) |
 | Diabetes 회귀 | 평균 기준선·선형회귀·Ridge·랜덤포레스트 비교, MAE/RMSE/R², 잔차 분석 | [회귀 노트북](analysis/notebooks/03_diabetes_regression.ipynb), [재실행 지표](analysis/results/reproduced_metrics.json) |
 | CIFAR-10 이미지 분류 | CNN 기준선·튜닝·증강·동결 ResNet18 분류층 학습, 검증 손실 기반 선택, FastAPI | [학습 코드](torch/train.py), [추론 API](torch/model_serving.py), [기존 실험 CSV](torch/results/comparison.csv) |
+| 한국어 문서 라벨 분류 | RoBERTa 본체·분류층의 학습률 분리, MPS 미세조정, CUDA Trainer, 분할별 평가와 재로딩 확인 | [MPS](torch/notebooks/03_roberta_document_finetuning.ipynb), [Trainer](torch/notebooks/04_roberta_trainer.ipynb), [기록된 지표와 한계](torch/results/NLP_RESULTS.md) |
+| 한국어 감성 추론 | 사전 미세조정된 KoELECTRA의 CPU 단건·배치 추론, 토큰·마스크·logits·라벨 해석 | [추론 노트북](torch/notebooks/05_korean_sentiment_inference.ipynb) |
+| PDF 문서 검색과 응답 | 빈 본문·NUL 문자와 메타데이터 정제, 로컬 임베딩과 PGVector, 출처 페이지 보존 | [RAG 노트북](analysis/notebooks/05_pdf_rag.ipynb), [입력 정제 함수](analysis/rag_documents.py) |
 
 ## CIFAR-10 기존 실험 결과
 
@@ -53,7 +58,7 @@ python -m pip install -r requirements-notebooks.txt
 jupyter lab
 ```
 
-원자료 준비는 [data/README.md](data/README.md), 프로젝트별 명령은 [analysis](analysis/README.md)와 [torch](torch/README.md)에 있습니다. API 키가 필요한 예제는 이 제출본에 포함하지 않았습니다.
+원자료 준비는 [data/README.md](data/README.md), 프로젝트별 명령은 [analysis](analysis/README.md)와 [torch](torch/README.md)에 있습니다. RAG와 NLP의 추가 패키지는 각각 `analysis/requirements-rag.txt`와 `torch/requirements-nlp.txt`로 분리했습니다. RAG의 접속정보는 실행 환경에서 지정하며 실제 키·환경 파일·DB 인증값은 포함하지 않습니다.
 
 ## 검증과 원본 대응
 

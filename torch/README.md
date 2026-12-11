@@ -59,3 +59,23 @@ PNG/JPEG/WEBP, 이미지 파일 5 MiB 이하·2천만 픽셀 이하를 검사합
 ## 결과와 검증
 
 [기존 전체 실험 결과](results/README.md)와 [이번 검증 범위](../docs/VALIDATION.md)를 구분해 기록했습니다. 기본 CNN 52.65%, 전이학습 모델 85.45%는 기존 저장 CSV에서 확인한 내부 시험 정확도입니다. ResNet18의 backbone 전체를 미세조정한 결과가 아니라 **분류층만 학습한 결과**입니다.
+
+## 한국어 NLP 실습
+
+12월 11일 자료에서 모델 학습과 추론을 구분해 세 노트북을 추가했습니다. 원본의 저장 출력은 제거하고 집계 지표와 평가 조건을 [NLP 결과 설명](results/NLP_RESULTS.md)에 따로 기록했습니다.
+
+| 노트북 | 핵심 내용과 실행 장치 |
+|---|---|
+| [03_roberta_document_finetuning.ipynb](notebooks/03_roberta_document_finetuning.ipynb) | MPS, RoBERTa 본체와 분류층 전체 미세조정, 서로 다른 학습률, 검증 기반 선택, 저장 후 재로딩 |
+| [04_roberta_trainer.ipynb](notebooks/04_roberta_trainer.ipynb) | CUDA, FP16, TrainingArguments·Trainer, 내부 val로 선택한 후 별도 test 평가 |
+| [05_korean_sentiment_inference.ipynb](notebooks/05_korean_sentiment_inference.ipynb) | CPU, 사전 미세조정된 KoELECTRA, 단건·6개 배치 추론, 중립 클래스가 없는 모델의 한계 |
+
+두 RoBERTa 실험의 실제 과제는 **원문 앞 192토큰으로 첫 주석의 라벨을 예측하는 것**입니다. 문장마다 라벨을 대응시킨 문장 분류 벤치마크가 아닙니다. MPS의 Macro F1 0.8240은 모델 선택에 사용한 검증 결과이며, Trainer의 0.8092는 노트북 내부의 별도 test 결과입니다. 같은 Validation 원천의 역할이 실험마다 달라 수치를 단순한 개선 효과로 비교하지 않습니다.
+
+장치에 맞는 PyTorch를 설치한 뒤 `torch/requirements-nlp.txt`와 노트북 패키지를 준비합니다. 새 노트북의 모델 다운로드·전체 학습은 이번 공개 정리에서 재실행하지 않았습니다. 기존 CIFAR-10 환경과 새 NLP 환경은 분리해서 사용할 수 있습니다.
+
+```bash
+python -m pip install -r torch/requirements-nlp.txt -r requirements-notebooks.txt
+```
+
+분류 원자료의 기본 경로는 `data/sentence_types/01-1.정식개방데이터/`입니다. `Training`과 `Validation`을 포함하는 디렉터리를 `SENTENCE_DATA_DIR`로 지정할 수도 있습니다. [데이터 구조](../data/README.md)를 따르며 결과는 Git에서 제외하는 `torch/outputs/`에 저장합니다. 감성 추론은 이 원자료를 읽지 않고 지정한 사전 미세조정 모델을 사용합니다.

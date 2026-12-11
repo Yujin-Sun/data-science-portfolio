@@ -18,5 +18,21 @@
   [
     "torch/20261202.ipynb",
     "torch/notebooks/01_cifar10_model_comparison.ipynb"
+  ],
+  [
+    "torch/data_1210/20261211-문장분류_GPU_미세조정.ipynb",
+    "torch/notebooks/03_roberta_document_finetuning.ipynb"
+  ],
+  [
+    "torch/data_1210/20261211-문장분류_GPU_Trainer.ipynb",
+    "torch/notebooks/04_roberta_trainer.ipynb"
+  ],
+  [
+    "torch/data_1210/20261211-한국어_감성분석_추론.ipynb",
+    "torch/notebooks/05_korean_sentiment_inference.ipynb"
+  ],
+  [
+    "analysis/20261211.ipynb",
+    "analysis/notebooks/05_pdf_rag.ipynb"
   ]
 ]

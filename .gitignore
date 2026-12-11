@@ -29,6 +29,13 @@ data/**
 **/model/
 *.pt
 *.pth
+*.safetensors
+*.bin
+*.sqlite
+*.sqlite3
+*.db
+chroma_db/
+paper_db*/
 *.pkl
 *.pickle
 *.joblib

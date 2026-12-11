@@ -1,0 +1,163 @@
+{
+  "reviewed_on": "2026-12-11",
+  "origin": "saved source notebook outputs and MPS result JSON; models not retrained for publication",
+  "task": "predict the first annotation label from the document prefix; not a sentence-aligned benchmark",
+  "model": "klue/roberta-base",
+  "revision": "02f94ba5e3fcb7e2a58a390b8639b0fac974a8da",
+  "labels": [
+    "사실형",
+    "추론형",
+    "예측형",
+    "대화형"
+  ],
+  "max_length": 192,
+  "mps": {
+    "source": "torch/data_1210/20261211-문장분류_GPU_미세조정.ipynb",
+    "device": "mps",
+    "split_sizes": {
+      "train": 8029,
+      "valid": 996
+    },
+    "split_sources": {
+      "train": "Training",
+      "valid": "Validation"
+    },
+    "best_epoch": 2,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6663812228017644,
+        "accuracy": 0.7901606425702812,
+        "macro_f1": 0.7831180363502974
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4388101529044668,
+        "accuracy": 0.8313253012048193,
+        "macro_f1": 0.8239573152985092
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3081472833160771,
+        "accuracy": 0.821285140562249,
+        "macro_f1": 0.8139498255457659
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.17579461368948485,
+        "accuracy": 0.8062248995983936,
+        "macro_f1": 0.8021843277411643
+      }
+    ],
+    "selection_metric": "validation macro_f1",
+    "validation": {
+      "samples": 996,
+      "correct": 828,
+      "accuracy": 0.8313253012048193,
+      "macro_f1": 0.8239573152985091,
+      "class_f1": {
+        "사실형": 0.8260869565217391,
+        "추론형": 0.6985446985446986,
+        "예측형": 0.7909604519774012,
+        "대화형": 0.9802371541501976
+      },
+      "confusion_matrix": [
+        [
+          342,
+          62,
+          5,
+          4
+        ],
+        [
+          59,
+          168,
+          12,
+          2
+        ],
+        [
+          10,
+          10,
+          70,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          248
+        ]
+      ]
+    },
+    "reload_verification": {
+      "weights_match": true,
+      "label_mapping_match": true,
+      "tokenizer_inputs_match": true,
+      "max_length": 192,
+      "validation_predictions_matched": 996,
+      "first_batch_logits_max_abs_diff": 0.0
+    }
+  },
+  "trainer": {
+    "source": "torch/data_1210/20261211-문장분류_GPU_Trainer.ipynb",
+    "device_from_recorded_output": "cuda / NVIDIA TITAN RTX",
+    "split_sizes": {
+      "train": 6423,
+      "val": 1606,
+      "test": 996
+    },
+    "split_sources": {
+      "train": "Training",
+      "val": "Training",
+      "test": "Validation"
+    },
+    "best_epoch": 4,
+    "selection_metric": "val macro_f1",
+    "val": {
+      "accuracy": 0.823785803237858,
+      "macro_f1": 0.8347751490610514
+    },
+    "test": {
+      "samples": 996,
+      "correct": 803,
+      "accuracy": 0.8062248995983936,
+      "macro_f1": 0.8092231404279682,
+      "class_f1": {
+        "사실형": 0.7827225130890052,
+        "추론형": 0.6841121495327103,
+        "예측형": 0.7956989247311828,
+        "대화형": 0.9743589743589743
+      },
+      "confusion_matrix": [
+        [
+          299,
+          103,
+          5,
+          6
+        ],
+        [
+          39,
+          183,
+          17,
+          2
+        ],
+        [
+          8,
+          8,
+          74,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          247
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Validation is also used for epoch selection in the MPS experiment, so the collection of experiments does not establish a completely untouched final test.",
+    "Different splits, input lengths, batch sizes and devices prevent an isolated improvement or speedup claim.",
+    "Saved prediction agreement after reloading measures serialization consistency, not 100% task accuracy."
+  ]
+}

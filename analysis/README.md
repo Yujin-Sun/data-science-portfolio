@@ -1,6 +1,6 @@
 # Data analysis and statistical learning
 
-전처리·검증 절차를 읽을 수 있도록 네 개의 노트북과 유가 분석 스크립트를 선별했습니다. 노트북의 저장된 출력은 제거했으며, 재실행해 확인한 수치는 `results/`에 별도로 기록했습니다.
+전처리·검증 절차를 읽을 수 있도록 통계·모델링 노트북과 유가 분석 스크립트, PDF RAG 예제를 선별했습니다. 저장 출력은 제거했습니다. 기존 분석의 재실행 지표와 새 RAG의 정적 검토 범위는 구분합니다.
 
 | 파일 | 핵심 내용 |
 |---|---|
@@ -9,6 +9,8 @@
 | [03_diabetes_regression.ipynb](notebooks/03_diabetes_regression.ipynb) | 평균 기준선, 회귀 모델 비교, 학습 자료 내 Ridge 탐색, 남겨 둔 자료의 MAE·RMSE·R²와 잔차 |
 | [04_decision_tree_impurity.ipynb](notebooks/04_decision_tree_impurity.ipynb) | Gini 불순도, 가중 불순도, 정보이득을 직접 계산해 분기 해석 |
 | [oil_price_analysis.py](oil_price_analysis.py) | 주유소 관측 완전성, 지역별 주유소 평균 비교, 날짜 정렬과 과거 Dubai 가격의 시차 상관 |
+| [05_pdf_rag.ipynb](notebooks/05_pdf_rag.ipynb) | PDF 빈 본문·NUL·메타데이터 정제, Ollama 임베딩, PGVector 검색, 페이지 출처를 포함한 응답 |
+| [rag_documents.py](rag_documents.py) | 외부 호출 없이 검사할 수 있는 입력 정제와 컨텍스트 구성 함수 |
 
 ## 실행 방법
 
@@ -33,3 +35,23 @@ python analysis/oil_price_analysis.py --oil-dir data/oil --dubai-csv data/dubai_
 - Titanic의 검증 자료는 여러 진단에 사용한 탐색용 holdout입니다. 모델 선택 후 처음 보는 별도 시험 세트처럼 주장하지 않습니다.
 
 [재실행 지표](results/reproduced_metrics.json) · [검증 기록](../docs/VALIDATION.md)
+
+## PDF RAG 실행 조건
+
+RAG는 통계 분석과 별도 환경으로 준비할 수 있습니다.
+
+```bash
+python -m pip install -r analysis/requirements-rag.txt -r requirements-notebooks.txt
+```
+
+사용 권한이 있는 PDF를 `data/rag/`에 두거나 `RAG_PDF_DIR`로 위치를 지정합니다. 필요한 설정은 아래와 같습니다. 접속값을 셀이나 Git 파일에 입력하지 않고 실행 환경에서 지정합니다.
+
+| 환경변수 | 용도 |
+|---|---|
+| `PGVECTOR_CONNECTION` | pgvector 확장이 준비된 별도 실습 PostgreSQL DB |
+| `OLLAMA_EMBEDDING_MODEL` | 로컬 Ollama에 준비한 임베딩 모델 이름 |
+| `OLLAMA_BASE_URL` | 선택 사항, 기본 `http://127.0.0.1:11434` |
+| `OPENAI_MODEL`, `OPENAI_API_KEY` | 응답 생성에 사용할 LLM 설정 |
+| `RAG_PDF_DIR` | 선택 사항, PDF를 읽을 디렉터리 |
+
+실행하면 PDF 본문이 지정한 DB에 저장되고 검색한 본문이 LLM에 전달됩니다. 매 실행은 새 collection을 만듭니다. 공개본은 본문과 출처·페이지를 함께 전달하고 문서에 근거가 없으면 답을 유보하도록 구성했으며, 검색 정확도나 환각 감소를 측정하지 않았습니다. MMR 설정과 작은 BM25 예제는 하이브리드 검색 성능 검증과 구분합니다.

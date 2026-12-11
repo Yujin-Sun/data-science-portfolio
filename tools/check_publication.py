@@ -1,6 +1,7 @@
 """Audit the staged/tracked publication files without displaying secret values."""
 
 import argparse
+import ast
 import json
 from pathlib import Path
 import re
@@ -11,10 +12,36 @@ ROOT = Path(__file__).resolve().parents[1]
 TOKEN_PATTERNS = {
     "API or access token": re.compile(r"\b(?:sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16})"),
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-    "credential URL": re.compile(r"(?:https?|postgresql|postgres|mysql|redis)://[^\s/:@]+:[^\s/@]+@"),
+    "credential URL": re.compile(r"(?:https?|postgresql|postgres|mysql|redis)(?:\+[A-Za-z0-9_]+)?://[^\s/:@]+:[^\s/@]+@"),
     "credential literal": re.compile(r'''(?i)(?:api_?key|password|passwd|access_token|client_secret)\s*[:=]\s*["'][^"'\n]{4,}["']'''),
 }
-FORBIDDEN_SUFFIXES = {".pt", ".pth", ".pkl", ".pickle", ".joblib", ".pem", ".key", ".7z", ".webm", ".mp4", ".pdf", ".srt"}
+FORBIDDEN_SUFFIXES = {".pt", ".pth", ".safetensors", ".bin", ".pkl", ".pickle", ".joblib", ".pem", ".key", ".7z", ".zip", ".webm", ".mp4", ".pdf", ".srt", ".sqlite", ".sqlite3", ".db", ".log"}
+
+
+def inspection_texts(text, suffix):
+    """Decode notebook source and adjacent Python string literals without execution."""
+    texts = [text]
+    sources = []
+    if suffix == ".ipynb":
+        notebook = json.loads(text)
+        for cell in notebook.get("cells", []):
+            source = cell.get("source", [])
+            source = source if isinstance(source, str) else "".join(source)
+            texts.append(source)
+            if cell.get("cell_type") == "code":
+                sources.append(source)
+    elif suffix == ".py":
+        sources.append(text)
+    for source in sources:
+        try:
+            tree = ast.parse(source)
+        except SyntaxError:
+            continue
+        texts.extend(
+            node.value for node in ast.walk(tree)
+            if isinstance(node, ast.Constant) and isinstance(node.value, str)
+        )
+    return texts
 
 
 def secret_values(paths):
@@ -47,10 +74,11 @@ def audit(paths, known_secrets=()):
         if len(staged) > 2 * 1024 * 1024:
             findings.append((relative, "file larger than 2 MiB"))
         text = staged.decode("utf-8", errors="replace")
+        inspected = inspection_texts(text, path.suffix)
         for label, pattern in TOKEN_PATTERNS.items():
-            if pattern.search(text):
+            if any(pattern.search(value) for value in inspected):
                 findings.append((relative, label))
-        if any(value in text for value in known_secrets):
+        if any(secret in value for secret in known_secrets for value in inspected):
             findings.append((relative, "matches a local credential value"))
         if path.suffix == ".ipynb":
             notebook = json.loads(text)
