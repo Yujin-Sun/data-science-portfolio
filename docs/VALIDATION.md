@@ -63,3 +63,13 @@ RAG 정제 검사는 NUL·공백뿐인 페이지 제외, 본문·중첩 메타�
 새 RoBERTa 노트북의 전체 학습, KoELECTRA 모델 다운로드·추론, PGVector와 Ollama 및 외부 LLM 연결은 이번 정리에서 재실행하지 않았습니다. 로컬 회귀 검사의 API 요청은 합성 모델을 이용한 프로세스 내부 테스트입니다. [기록된 NLP 결과](../torch/results/NLP_RESULTS.md)와 새 공개용 코드의 실행 검증을 구분합니다.
 
 RAG import는 로컬 analysis 환경(Python 3.13.3, LangChain 관련 버전은 `analysis/requirements-rag.txt`)에서 확인했습니다. 회귀 검사는 로컬 torch 환경(PyTorch 2.15.0, pandas 3.1.2)에서 수행했습니다. NLP 추가 요구사항은 원본 CUDA 기록의 Transformers 4.57.6·Accelerate 1.12.0 API를 기준으로 제시했으며 깨끗한 새 환경의 온라인 설치를 재검증한 것은 아닙니다.
+
+## 2026-12-21 추가 검증
+
+| 검사 | 확인한 범위 |
+|---|---|
+| 사람 검토 상태 전이 | 승인 종료, 피드백 누적, 세 번 거절 시 종료와 잘못된 결정을 자동 검사 4개로 확인 |
+| ONNX 변환과 API | 합성 PyTorch 모델을 ONNX로 변환하고 CPU ONNX Runtime과 두 입력 크기의 출력 일치, API 응답·입력 거부·덮어쓰기 방지·로컬 토크나이저 로딩 등 자동 검사 6개 확인 |
+| 공개 파일 차단 | 기존 공개 검사 회귀 3개와 환경 파일·제외 자료를 읽기 전에 차단하는 회귀 2개 확인 |
+
+새 ONNX 검사는 실제 사용자 리뷰·모델 가중치 없이 WSL의 Python 3.13, PyTorch 2.14.1+cu130, ONNX 1.23.2, ONNX Runtime 1.32.0, Transformers 5.27.1에서 로컬로 실행했습니다. 모델 변환의 기존 저장 기록인 3건 일치는 이번 합성 모델 결과와 별개입니다. 원본 방식과 맞춘 TorchScript 기반 ONNX 내보내기는 현재 PyTorch에서 사용 중단 예정 경고가 발생해 향후 내보내기 방식 점검이 필요합니다. 실제 저장 모델 전체 재학습·변환, 독립 시험셋 평가, 외부 LLM 호출과 DB 쓰기는 수행하지 않았습니다. 원본 코드와 이번 공개용 보완의 차이는 [대응표](SOURCE_MAP.md), 기존 지표의 출처와 한계는 [추가 실습 설명](RECENT_EXERCISES.md)에 적었습니다.

@@ -1,0 +1,21 @@
+{
+  "review_classifier": {
+    "source": "torch/20261217.ipynb",
+    "provenance": "기존 노트북 출력에 저장된 값; 이번 공개 정리에서 재학습하지 않음",
+    "train_count": 126584,
+    "validation_count": 31647,
+    "validation_accuracy": 0.9461876323190191,
+    "validation_f1": 0.9498246957956454,
+    "validation_macro_f1": 0.9459033879959388,
+    "epochs": 2,
+    "limitations": "저장된 DB 라벨의 생성 이력과 사전학습 자료 중복 및 별도 독립 시험 자료는 확인되지 않음"
+  },
+  "onnx_comparison": {
+    "source": "torch/20261218.ipynb",
+    "provenance": "기존 노트북 출력에 저장된 소수 입력의 기능 비교",
+    "example_count": 3,
+    "matching_predicted_classes": 3,
+    "max_absolute_logit_difference": 0.00000262,
+    "limitations": "전체 시험셋 동등성이나 추론 속도 개선을 측정한 결과가 아님"
+  }
+}

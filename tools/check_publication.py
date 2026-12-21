@@ -15,7 +15,19 @@ TOKEN_PATTERNS = {
     "credential URL": re.compile(r"(?:https?|postgresql|postgres|mysql|redis)(?:\+[A-Za-z0-9_]+)?://[^\s/:@]+:[^\s/@]+@"),
     "credential literal": re.compile(r'''(?i)(?:api_?key|password|passwd|access_token|client_secret)\s*[:=]\s*["'][^"'\n]{4,}["']'''),
 }
-FORBIDDEN_SUFFIXES = {".pt", ".pth", ".safetensors", ".bin", ".pkl", ".pickle", ".joblib", ".pem", ".key", ".7z", ".zip", ".webm", ".mp4", ".pdf", ".srt", ".sqlite", ".sqlite3", ".db", ".log"}
+FORBIDDEN_SUFFIXES = {".pt", ".pth", ".safetensors", ".onnx", ".bin", ".pkl", ".pickle", ".joblib", ".pem", ".key", ".7z", ".zip", ".webm", ".mp4", ".pdf", ".srt", ".sqlite", ".sqlite3", ".db", ".log"}
+
+
+def is_environment_file(path):
+    name = Path(path).name.lower()
+    return name == ".env" or name.startswith(".env.") or name.endswith(".env")
+
+
+def is_secret_file(path):
+    item = Path(path)
+    name = item.name.lower()
+    return (is_environment_file(item) or item.suffix.lower() in {".pem", ".key"}
+            or (name.startswith(("credentials", "secrets")) and item.suffix.lower() == ".json"))
 
 
 def inspection_texts(text, suffix):
@@ -47,6 +59,8 @@ def inspection_texts(text, suffix):
 def secret_values(paths):
     values = set()
     for path in paths:
+        if is_secret_file(path):
+            raise ValueError("environment and secret files cannot be used as input")
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip() or line.lstrip().startswith("#") or "=" not in line:
                 continue
@@ -60,15 +74,25 @@ def audit(paths, known_secrets=()):
     findings = []
     for relative in paths:
         path = ROOT / relative
-        name = path.name.lower()
-        if name == ".env" or name.startswith(".env.") or name.endswith(".env"):
+        blocked = False
+        if is_environment_file(path):
             findings.append((relative, "environment file"))
+            blocked = True
+        elif is_secret_file(path):
+            findings.append((relative, "secret file"))
+            blocked = True
         if path.suffix.lower() in FORBIDDEN_SUFFIXES:
             findings.append((relative, "excluded binary or downloaded material"))
+            blocked = True
         if any(part in {".venv", "venv", "__pycache__", "outputs", ".obsidian", ".aws", ".ssh"} for part in Path(relative).parts):
             findings.append((relative, "local-only directory"))
+            blocked = True
         if Path(relative).parts[0] == "data" and relative != "data/README.md":
             findings.append((relative, "raw dataset"))
+            blocked = True
+        if blocked:
+            # Check forbidden paths by name only; never read their indexed blobs.
+            continue
         # Inspect the index blob, which is exactly what the next commit contains.
         staged = subprocess.run(["git", "show", f":{relative}"], cwd=ROOT, capture_output=True, check=True).stdout
         if len(staged) > 2 * 1024 * 1024:
@@ -98,7 +122,12 @@ def main():
     if not files:
         print("FAIL: no staged/tracked files to audit", file=sys.stderr)
         return 1
-    findings = audit(files, secret_values(args.secrets_file))
+    try:
+        secrets = secret_values(args.secrets_file)
+    except ValueError as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
+    findings = audit(files, secrets)
     for name, reason in findings:
         print(f"FAIL: {name}: {reason}", file=sys.stderr)
     if findings:

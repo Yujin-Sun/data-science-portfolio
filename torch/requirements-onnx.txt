@@ -1,0 +1,4 @@
+# Together with torch/requirements.txt, for the local export and API examples.
+onnx==1.23.2
+onnxruntime==1.32.0
+transformers>=4.57.6,<6

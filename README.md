@@ -9,6 +9,8 @@
 3. [CIFAR-10 실험과 API](torch/README.md): CNN, 데이터 증강, ResNet18 전이학습, 저장 모델 추론
 4. [한국어 NLP 실습](torch/README.md#한국어-nlp-실습): RoBERTa 전체 미세조정, Trainer, 모델 저장 일관성, KoELECTRA 추론
 5. [PDF RAG](analysis/notebooks/05_pdf_rag.ipynb): 빈 페이지·제어문자 정제, 로컬 임베딩, PGVector, 출처를 포함한 응답
+6. [검토 흐름](analysis/review_flow.py): 사람의 승인·피드백·재시도 제한을 외부 호출 없이 검증
+7. [ONNX 감성 추론](torch/onnx_sentiment.py): 로컬 모델 변환과 ONNX Runtime API, 합성 모델 검증
 
 ## 프로젝트
 
@@ -21,6 +23,8 @@
 | 한국어 문서 라벨 분류 | RoBERTa 본체·분류층의 학습률 분리, MPS 미세조정, CUDA Trainer, 분할별 평가와 재로딩 확인 | [MPS](torch/notebooks/03_roberta_document_finetuning.ipynb), [Trainer](torch/notebooks/04_roberta_trainer.ipynb), [기록된 지표와 한계](torch/results/NLP_RESULTS.md) |
 | 한국어 감성 추론 | 사전 미세조정된 KoELECTRA의 CPU 단건·배치 추론, 토큰·마스크·logits·라벨 해석 | [추론 노트북](torch/notebooks/05_korean_sentiment_inference.ipynb) |
 | PDF 문서 검색과 응답 | 빈 본문·NUL 문자와 메타데이터 정제, 로컬 임베딩과 PGVector, 출처 페이지 보존 | [RAG 노트북](analysis/notebooks/05_pdf_rag.ipynb), [입력 정제 함수](analysis/rag_documents.py) |
+| 사람의 검토 흐름 | 승인·거절, 피드백 누적, 세 번의 시도 제한을 상태 전이로 분리 | [검토 흐름](analysis/review_flow.py), [실습과 검증 범위](docs/RECENT_EXERCISES.md) |
+| 한국어 감성 모델의 ONNX 추론 | 로컬 모델 변환, 입력·라벨 검증, CPU 추론 API, 합성 모델 출력 비교 | [변환](torch/onnx_export.py), [추론 API](torch/onnx_sentiment.py), [기존 기록과 한계](docs/RECENT_EXERCISES.md#한국어-리뷰-분류와-onnx-추론) |
 
 ## CIFAR-10 기존 실험 결과
 
@@ -58,7 +62,7 @@ python -m pip install -r requirements-notebooks.txt
 jupyter lab
 ```
 
-원자료 준비는 [data/README.md](data/README.md), 프로젝트별 명령은 [analysis](analysis/README.md)와 [torch](torch/README.md)에 있습니다. RAG와 NLP의 추가 패키지는 각각 `analysis/requirements-rag.txt`와 `torch/requirements-nlp.txt`로 분리했습니다. RAG의 접속정보는 실행 환경에서 지정하며 실제 키·환경 파일·DB 인증값은 포함하지 않습니다.
+원자료 준비는 [data/README.md](data/README.md), 프로젝트별 명령은 [analysis](analysis/README.md)와 [torch](torch/README.md)에 있습니다. RAG·NLP·ONNX의 추가 패키지는 각각 `analysis/requirements-rag.txt`, `torch/requirements-nlp.txt`, `torch/requirements-onnx.txt`로 분리했습니다. RAG의 접속정보는 실행 환경에서 지정하며 실제 키·환경 파일·DB 인증값은 포함하지 않습니다.
 
 ## 검증과 원본 대응
 

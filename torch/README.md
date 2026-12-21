@@ -79,3 +79,18 @@ python -m pip install -r torch/requirements-nlp.txt -r requirements-notebooks.tx
 ```
 
 분류 원자료의 기본 경로는 `data/sentence_types/01-1.정식개방데이터/`입니다. `Training`과 `Validation`을 포함하는 디렉터리를 `SENTENCE_DATA_DIR`로 지정할 수도 있습니다. [데이터 구조](../data/README.md)를 따르며 결과는 Git에서 제외하는 `torch/outputs/`에 저장합니다. 감성 추론은 이 원자료를 읽지 않고 지정한 사전 미세조정 모델을 사용합니다.
+
+## ONNX 변환과 로컬 API
+
+원본의 한국어 리뷰 분류 모델 변환·추론 실습을 [변환 코드](onnx_export.py)와 [API 코드](onnx_sentiment.py)로 정리했습니다. 로컬에 이미 준비한 이진 분류 모델과 토크나이저가 필요하며, 저장소에는 가중치를 포함하지 않습니다. 입력은 `input_ids`, `attention_mask`, `token_type_ids`의 세 int64 텐서를 사용하는 모델을 기준으로 합니다. 모델과 토크나이저는 로컬 파일만 사용하며 다운로드하지 않습니다.
+
+```bash
+python -m pip install -r torch/requirements.txt -r torch/requirements-onnx.txt
+python torch/onnx_export.py --model-dir /path/to/local/model \
+  --output-dir torch/outputs/onnx_sentiment --label0 부정 --label1 긍정
+python torch/onnx_sentiment.py --model-dir torch/outputs/onnx_sentiment
+```
+
+변환은 이미 존재하는 출력 경로를 덮어쓰지 않습니다. 라벨의 순서는 사용하는 모델의 실제 학습 설정과 맞춰야 합니다. API는 기본적으로 `127.0.0.1:18800`에 열리며, `GET /health`와 `POST /predict`를 제공합니다. 요청 형식은 `{"text": "예시 문장"}`입니다. 빈 문자열과 2,000자를 넘는 입력을 거부하며, softmax 점수는 보정된 실제 정답 확률이 아닙니다.
+
+원본에 저장된 세 입력의 PyTorch·ONNX 비교와 이번 합성 모델 테스트는 [별도 설명](../docs/RECENT_EXERCISES.md#한국어-리뷰-분류와-onnx-추론)에서 구분합니다. 원본 모델의 전체 시험셋 재평가나 속도 비교는 하지 않았습니다.
