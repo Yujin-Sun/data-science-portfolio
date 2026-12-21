@@ -11,6 +11,7 @@
 | [oil_price_analysis.py](oil_price_analysis.py) | 주유소 관측 완전성, 지역별 주유소 평균 비교, 날짜 정렬과 과거 Dubai 가격의 시차 상관 |
 | [05_pdf_rag.ipynb](notebooks/05_pdf_rag.ipynb) | PDF 빈 본문·NUL·메타데이터 정제, Ollama 임베딩, PGVector 검색, 페이지 출처를 포함한 응답 |
 | [rag_documents.py](rag_documents.py) | 외부 호출 없이 검사할 수 있는 입력 정제와 컨텍스트 구성 함수 |
+| [parallel_checks.py](parallel_checks.py) | 독립적인 두 검사와 결과 취합을 외부 호출 없이 재구성한 예제 |
 
 ## 실행 방법
 
@@ -55,3 +56,7 @@ python -m pip install -r analysis/requirements-rag.txt -r requirements-notebooks
 | `RAG_PDF_DIR` | 선택 사항, PDF를 읽을 디렉터리 |
 
 실행하면 PDF 본문이 지정한 DB에 저장되고 검색한 본문이 LLM에 전달됩니다. 매 실행은 새 collection을 만듭니다. 공개본은 본문과 출처·페이지를 함께 전달하고 문서에 근거가 없으면 답을 유보하도록 구성했으며, 검색 정확도나 환각 감소를 측정하지 않았습니다. MMR 설정과 작은 BM25 예제는 하이브리드 검색 성능 검증과 구분합니다.
+
+## 독립 검사와 결과 취합
+
+`parallel_checks.py`는 금액 한도와 영수증 여부를 따로 확인한 뒤 두 결과를 합칩니다. LangGraph 실습의 분기·합류 아이디어를 표준 라이브러리 함수로 다시 구성했으며 실제 병렬 실행이나 언어 모델 호출을 하지 않습니다. 입력 검증은 공개 정리에서 추가했습니다.
