@@ -12,6 +12,7 @@
 | [05_pdf_rag.ipynb](notebooks/05_pdf_rag.ipynb) | PDF 빈 본문·NUL·메타데이터 정제, Ollama 임베딩, PGVector 검색, 페이지 출처를 포함한 응답 |
 | [rag_documents.py](rag_documents.py) | 외부 호출 없이 검사할 수 있는 입력 정제와 컨텍스트 구성 함수 |
 | [parallel_checks.py](parallel_checks.py) | 독립적인 두 검사와 결과 취합을 외부 호출 없이 재구성한 예제 |
+| [svd_image.py](svd_image.py) | RGB 채널별 특이값 분해와 저차원 근사, 이론적 원소 수 비교 |
 
 ## 실행 방법
 
@@ -60,3 +61,7 @@ python -m pip install -r analysis/requirements-rag.txt -r requirements-notebooks
 ## 독립 검사와 결과 취합
 
 `parallel_checks.py`는 금액 한도와 영수증 여부를 따로 확인한 뒤 두 결과를 합칩니다. LangGraph 실습의 분기·합류 아이디어를 표준 라이브러리 함수로 다시 구성했으며 실제 병렬 실행이나 언어 모델 호출을 하지 않습니다. 입력 검증은 공개 정리에서 추가했습니다.
+
+## SVD 이미지 근사
+
+`svd_image.py`는 NumPy로 RGB 채널을 각각 분해하고 상위 성분으로 복원합니다. 사용자 입력 영상을 저장하거나 다운로드하지 않습니다. 반환 값은 부동소수점 배열이며 표시·저장할 때 범위 제한과 자료형 변환은 호출자가 결정합니다. 원소 수 비율은 자료형 차이와 실제 파일 인코딩을 반영하지 않으므로 파일 압축률이 아닙니다.
