@@ -13,6 +13,7 @@
 | [rag_documents.py](rag_documents.py) | 외부 호출 없이 검사할 수 있는 입력 정제와 컨텍스트 구성 함수 |
 | [parallel_checks.py](parallel_checks.py) | 독립적인 두 검사와 결과 취합을 외부 호출 없이 재구성한 예제 |
 | [svd_image.py](svd_image.py) | RGB 채널별 특이값 분해와 저차원 근사, 이론적 원소 수 비교 |
+| [embedding_ranking.py](embedding_ranking.py) | 입력된 임베딩의 코사인 유사도 순위와 입력 검증 |
 
 ## 실행 방법
 
@@ -65,3 +66,7 @@ python -m pip install -r analysis/requirements-rag.txt -r requirements-notebooks
 ## SVD 이미지 근사
 
 `svd_image.py`는 NumPy로 RGB 채널을 각각 분해하고 상위 성분으로 복원합니다. 사용자 입력 영상을 저장하거나 다운로드하지 않습니다. 반환 값은 부동소수점 배열이며 표시·저장할 때 범위 제한과 자료형 변환은 호출자가 결정합니다. 원소 수 비율은 자료형 차이와 실제 파일 인코딩을 반영하지 않으므로 파일 압축률이 아닙니다.
+
+## 임베딩 유사도 순위
+
+`embedding_ranking.py`는 호출자가 준비한 벡터를 정규화해 코사인 유사도를 계산하고 상위 결과를 반환합니다. 원본의 이미지·텍스트 검색 흐름을 바탕으로 공개 정리 과정에서 작성한 오프라인 예제이며 모델이나 데이터를 불러오지 않습니다. 동점은 입력 순서를 따르고 영벡터와 비정상 입력을 거부합니다. 실제 검색 품질을 측정한 결과가 아닙니다.

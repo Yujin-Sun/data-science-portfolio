@@ -19,6 +19,7 @@
 | `torch/data_1210/20261211-문장분류_GPU_Trainer.ipynb` | `torch/notebooks/04_roberta_trainer.ipynb` | train·val·test 역할 유지, 로컬 경로 제거, 저장 토크나이저의 입력 길이 192 지정 |
 | `torch/data_1210/20261211-한국어_감성분석_추론.ipynb` | `torch/notebooks/05_korean_sentiment_inference.ipynb` | CPU 단건·배치 추론 유지, 출력·환경 메타데이터 제거, 모델의 중립 문장 한계 설명 |
 | MPS `metrics.json`, `reload_verification.json`; Trainer 노트북 출력 | `torch/results/nlp_recorded_metrics.json` | 실제 접속정보·원문·개별 예측 배열 없이 집계 지표와 혼동행렬 및 재로딩 일치 기록만 보존 |
+| `torch/20261223.ipynb` | `analysis/embedding_ranking.py` | 이미지·텍스트 임베딩 유사도 검색을 참고해 합성 벡터용 코사인 순위 함수와 입력 검증을 새로 작성; 모델·원자료·벡터 저장소 제외 |
 | `torch/20261222.ipynb` | `analysis/svd_image.py` | RGB 채널별 특이값 분해와 상위 성분 재구성 선별, 입력 검증과 원소 수 비율 함수를 공개용으로 추가 |
 | `analysis/20261221-langgraph.ipynb` | `analysis/parallel_checks.py` | 병렬 검사와 합류 개념을 외부 호출 없는 순수 함수로 재구성; 입력 검증 추가, 실제 병렬 실행 제외 |
 | `analysis/20261214-2.ipynb` | `analysis/review_flow.py` | 사람의 승인·거절·누적 피드백과 세 번의 종료 조건을 외부 호출 없는 상태 전이로 분리 |
