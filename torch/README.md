@@ -6,6 +6,7 @@
 |---|---|
 | [dataset.py](dataset.py) | CSV 스키마·클래스·중복 ID·파일 존재 여부 검사, 고정 seed 분할 |
 | [models.py](models.py) | 2층 CNN과 동결 ResNet18 + 10개 클래스 분류층 |
+| [vae.py](vae.py) | Fashion-MNIST 실습의 VAE 모델과 재구성·KL 손실 |
 | [train.py](train.py) | 기준선, 3개 튜닝 후보, 증강, 전이학습, 검증 손실 기반 선택, 시험 평가·저장 |
 | [model_serving.py](model_serving.py) | 저장 모델을 시작 시 로드하는 로컬 CPU FastAPI |
 | [실험 노트북](notebooks/01_cifar10_model_comparison.ipynb) | 원본 실험 흐름을 읽기 위한 출력 제거 노트북 |
@@ -94,3 +95,7 @@ python torch/onnx_sentiment.py --model-dir torch/outputs/onnx_sentiment
 변환은 이미 존재하는 출력 경로를 덮어쓰지 않습니다. 라벨의 순서는 사용하는 모델의 실제 학습 설정과 맞춰야 합니다. API는 기본적으로 `127.0.0.1:18800`에 열리며, `GET /health`와 `POST /predict`를 제공합니다. 요청 형식은 `{"text": "예시 문장"}`입니다. 빈 문자열과 2,000자를 넘는 입력을 거부하며, softmax 점수는 보정된 실제 정답 확률이 아닙니다.
 
 원본에 저장된 세 입력의 PyTorch·ONNX 비교와 이번 합성 모델 테스트는 [별도 설명](../docs/RECENT_EXERCISES.md#한국어-리뷰-분류와-onnx-추론)에서 구분합니다. 원본 모델의 전체 시험셋 재평가나 속도 비교는 하지 않았습니다.
+
+## VAE 모델 구조
+
+`vae.py`는 28×28 단일 채널 입력을 위한 변분 오토인코더와 손실 함수를 원본 실습에서 분리한 모델 예제입니다. 데이터 다운로드와 학습은 포함하지 않으며, 합성 입력의 크기·손실·기울기만 오프라인 검사했습니다. 실제 학습 결과나 생성 품질을 새로 측정하지 않았습니다. 기존 PyTorch 의존성을 사용합니다.
