@@ -7,3 +7,4 @@ seaborn==0.13.2
 requests==2.34.2
 joblib==1.6.0
 ipython==9.18.1
+rdflib==7.6.0
