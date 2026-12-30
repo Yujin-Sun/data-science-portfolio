@@ -1,8 +1,4 @@
-"""Clean station-day prices and compare regional means and lagged oil prices.
-
-Adapted from the November 25 learning notebook. No network requests or API keys
-are required. Raw datasets are supplied by the person running the script.
-"""
+"""Compare annual station means and align retail prices with past oil prices."""
 
 from __future__ import annotations
 

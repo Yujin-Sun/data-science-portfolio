@@ -1,4 +1,4 @@
-"""Local ONNX Runtime sentiment inference based on the recorded exercise."""
+"""Validate text inputs and serve a local ONNX sentiment classifier."""
 
 import argparse
 import json
